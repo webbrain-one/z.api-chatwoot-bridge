@@ -1,3 +1,5 @@
+
+
 # Zapiwoot
 
 Esta é uma ponte de conexão entre [Z-API](https://www.z-api.io/) e [Chatwoot](https://github.com/chatwoot/chatwoot).
@@ -16,13 +18,15 @@ cd zapiwoot
 composer install
 ```
 
-### 2. Configurar banco de dados
+### 2. Configurar banco de dados (Opcional)
+
+O banco de dados é necessário para o suporte a LID e o cache de IDs do Chatwoot. Para habilitar:
 
 ```bash
 mysql -u root -p < banco.sql
 ```
 
-Edite as credenciais do banco em `config.exemplo.php`
+> **Nota:** A conexão é configurada via variável `$pdo` no `config.php`. Após copiar o arquivo de exemplo (passo 3), descomente o bloco do `try/catch` e preencha com suas credenciais. Para rodar sem banco, mantenha `$pdo = null;`.
 
 ### 3. Criar arquivo de configuração
 
